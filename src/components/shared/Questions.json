@@ -1,0 +1,147 @@
+[
+  {
+    "id": 1,
+    "question": "Which keyword is used to inherit a class in Java?",
+    "options": ["this", "extends", "implements", "super"],
+    "correctAnswer": "extends"
+  },
+  {
+    "id": 2,
+    "question": "What is the default value of a boolean variable in Java?",
+    "options": ["true", "false", "null", "0"],
+    "correctAnswer": "false"
+  },
+  {
+    "id": 3,
+    "question": "Which of these is not a primitive data type in Java?",
+    "options": ["int", "float", "String", "char"],
+    "correctAnswer": "String"
+  },
+  {
+    "id": 4,
+    "question": "What does JVM stand for?",
+    "options": [
+      "Java Virtual Machine",
+      "Java Verified Machine",
+      "Java Variable Method",
+      "Java Version Manager"
+    ],
+    "correctAnswer": "Java Virtual Machine"
+  },
+  {
+    "id": 5,
+    "question": "Which keyword prevents a class from being inherited?",
+    "options": ["static", "final", "private", "abstract"],
+    "correctAnswer": "final"
+  },
+  {
+    "id": 6,
+    "question": "Which method is the entry point of a Java program?",
+    "options": ["start()", "run()", "main()", "init()"],
+    "correctAnswer": "main()"
+  },
+  {
+    "id": 7,
+    "question": "What is the size of an int in Java?",
+    "options": ["16 bits", "32 bits", "64 bits", "8 bits"],
+    "correctAnswer": "32 bits"
+  },
+  {
+    "id": 8,
+    "question": "Which collection class allows duplicate elements and maintains insertion order?",
+    "options": ["HashSet", "TreeSet", "ArrayList", "HashMap"],
+    "correctAnswer": "ArrayList"
+  },
+  {
+    "id": 9,
+    "question": "Which operator is used to compare two values for equality in Java?",
+    "options": ["=", "==", "===", "eq"],
+    "correctAnswer": "=="
+  },
+  {
+    "id": 10,
+    "question": "Which of these is used to handle exceptions in Java?",
+    "options": ["try-catch", "if-else", "switch-case", "for-loop"],
+    "correctAnswer": "try-catch"
+  },
+  {
+    "id": 11,
+    "question": "What is the parent class of all classes in Java?",
+    "options": ["Class", "Object", "Main", "System"],
+    "correctAnswer": "Object"
+  },
+  {
+    "id": 12,
+    "question": "Which keyword is used to create an object in Java?",
+    "options": ["new", "create", "object", "make"],
+    "correctAnswer": "new"
+  },
+  {
+    "id": 13,
+    "question": "Which access modifier makes a member accessible only within its own class?",
+    "options": ["public", "protected", "private", "default"],
+    "correctAnswer": "private"
+  },
+  {
+    "id": 14,
+    "question": "What does the 'static' keyword mean when applied to a method?",
+    "options": [
+      "It can only be called once",
+      "It belongs to the class rather than an instance",
+      "It cannot be overridden",
+      "It runs on a separate thread"
+    ],
+    "correctAnswer": "It belongs to the class rather than an instance"
+  },
+  {
+    "id": 15,
+    "question": "Which interface must a class implement to be used with a for-each loop?",
+    "options": ["Comparable", "Iterable", "Serializable", "Runnable"],
+    "correctAnswer": "Iterable"
+  },
+  {
+    "id": 16,
+    "question": "Which of these correctly declares an array of integers in Java?",
+    "options": ["int arr[]", "array int[]", "int[] arr = new int()", "Array<int> arr"],
+    "correctAnswer": "int arr[]"
+  },
+  {
+    "id": 17,
+    "question": "What is method overloading?",
+    "options": [
+      "Defining multiple methods with the same name but different parameters",
+      "Redefining a parent class method in a subclass",
+      "Calling a method recursively",
+      "Running multiple methods in parallel"
+    ],
+    "correctAnswer": "Defining multiple methods with the same name but different parameters"
+  },
+  {
+    "id": 18,
+    "question": "Which keyword is used to make a variable's value constant?",
+    "options": ["const", "final", "static", "readonly"],
+    "correctAnswer": "final"
+  },
+  {
+    "id": 19,
+    "question": "Which of these is a checked exception in Java?",
+    "options": [
+      "NullPointerException",
+      "ArrayIndexOutOfBoundsException",
+      "IOException",
+      "ArithmeticException"
+    ],
+    "correctAnswer": "IOException"
+  },
+  {
+    "id": 20,
+    "question": "What is the purpose of the 'this' keyword in Java?",
+    "options": [
+      "Refers to the current instance of a class",
+      "Refers to the parent class",
+      "Declares a static variable",
+      "Imports a package"
+    ],
+    "correctAnswer": "Refers to the current instance of a class"
+  }
+]
