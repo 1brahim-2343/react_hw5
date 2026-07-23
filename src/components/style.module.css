@@ -4,6 +4,10 @@
   font-family: sans-serif;
 }
 
+.mainContent {
+  display: flex;
+}
+
 .appJs {
   background:
     radial-gradient(
@@ -22,7 +26,7 @@
       transparent 40%
     ),
     #f6f9ff;
-    height: 100vh;
+  height: 100vh;
 }
 
 :root {
@@ -43,12 +47,12 @@
   padding: 22px var(--large-gap);
 }
 
-.headerLeft {
+.headerLeft1 {
   display: flex;
   align-items: center;
   gap: var(--large-gap);
 }
-.headerLeft button {
+.headerLeft1 button {
   background: none;
   outline: none;
   border: none;
@@ -91,6 +95,16 @@
 /* #endregion Header */
 
 /* #region QuestionPanel */
+.questionPanel {
+  background-color: rgba(255, 248, 248, 0.37);
+  padding: var(--large-gap);
+  padding-right: 0;
+  margin: 0 0 0 var(--large-gap);
+  border: 1px solid rgba(173, 173, 173, 0.452);
+  border-radius: var(--main-border-radius);
+  width: 90%;
+  box-sizing: border-box;
+}
 
 /* #region ProgressBar */
 .questionProgress {
@@ -113,15 +127,6 @@
   border-radius: var(--subMain-border-radius);
 }
 /* #endregion ProgressBar */
-
-.questionPanel {
-  background-color: rgba(255, 248, 248, 0.37);
-  padding: var(--large-gap);
-  margin: 0 var(--large-gap);
-  border: 1px solid rgba(173, 173, 173, 0.452);
-  border-radius: var(--main-border-radius);
-  width: 65%;
-}
 
 /* #region QuestionCard */
 
@@ -174,16 +179,17 @@
 }
 .optionButton {
   width: 100%;
-  padding: var(--small-gap) var(--medium-gap);
+  padding: var(--medium-gap);
   display: flex;
   align-items: center;
   text-align: start;
   gap: var(--medium-gap);
   background-color: white;
-  border: 1px solid rgba(192, 192, 192, 0.473);
+  border: 2px solid rgba(192, 192, 192, 0.473);
   border-radius: var(--subMain-border-radius);
   transition: all 0.4s;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.267);
+  cursor: pointer;
 }
 .optionButton span {
   font-size: 12pt;
@@ -191,8 +197,19 @@
 .optionButton:hover {
   background-color: rgba(194, 194, 194, 0.479);
 }
+
+.optionButton.answered {
+  background-color: #eff6ff;
+  border: 2px solid #3b82f6;
+  color: #1e40af;
+}
+
 /* #endregion AnswerList&Options */
 
+.navigationButtonContainer {
+  display: flex;
+  gap: 24px;
+}
 .nextButton {
   display: flex;
   align-items: center;
@@ -220,11 +237,43 @@
   filter: brightness(0.95);
   box-shadow: 0 2px 6px rgba(75, 99, 232, 0.3);
 }
-
-.nextButton img {
-  width: 16px;
-  height: 16px;
+.nextButton:disabled {
+  background: linear-gradient(135deg, #4f5c7d, #3d4964);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.75;
+  transform: none;
 }
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--small-gap);
+  padding: var(--medium-gap) var(--large-gap);
+  margin-top: var(--large-gap);
+  background: linear-gradient(135deg, #34d399, #059669);
+  border: none;
+  border-radius: 20px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.35);
+  transition: all 0.2s;
+}
+
+.submitButton:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.45);
+}
+
+.submitButton:active {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+}
+
 
 .explanationPanel {
   display: flex;
@@ -245,10 +294,10 @@
   padding: var(--small-gap);
   border-radius: 50%;
 }
-.explanationPanelTextContainer{
-    display: flex;
-    flex-direction: column;
-    gap: var(--small-gap);
+.explanationPanelTextContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--small-gap);
 }
 .explanationPanelTextContainer h2 {
   color: #1f2937;
@@ -265,3 +314,246 @@
 /* #region questionNavigator */
 
 /* #endregion questionNavigator */
+
+
+
+.resultPanel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100;
+  background-color: #f6f9ff; 
+  padding: var(--large-gap);
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.resultHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: white;
+  padding: var(--large-gap);
+  border-radius: var(--main-border-radius);
+  border: 1px solid rgba(173, 173, 173, 0.452);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--small-gap);
+}
+
+.scoreTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: var(--small-gap);
+}
+
+.highlightText {
+  color: var(--main-blue);
+}
+
+.scoreDesc {
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.badgeSuccess {
+  align-self: flex-start;
+  padding: var(--small-gap) var(--medium-gap);
+  background-color: #d1fae5;
+  color: #065f46;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badgeWarning {
+  align-self: flex-start;
+  padding: var(--small-gap) var(--medium-gap);
+  background-color: #fef3c7;
+  color: #92400e;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badgeDanger {
+  align-self: flex-start;
+  padding: var(--small-gap) var(--medium-gap);
+  background-color: #ffe4e6;
+  color: #9f1239;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.timeBadge {
+  background-color: #f3f4f6;
+  padding: var(--small-gap) var(--medium-gap);
+  border-radius: var(--subMain-border-radius);
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.timeBadge span {
+  font-weight: 700;
+  color: #111827;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--large-gap);
+}
+
+.statCard {
+  background-color: white;
+  padding: var(--large-gap);
+  border-radius: var(--subMain-border-radius);
+  border: 1px solid rgba(173, 173, 173, 0.452);
+  display: flex;
+  flex-direction: column;
+  gap: var(--small-gap);
+  transition: transform 0.2s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+}
+
+.statCardSuccess {
+  border-left: 5px solid #10b981;
+}
+
+.statCardDanger {
+  border-left: 5px solid #ef4444;
+}
+
+.statCardPrimary {
+  border-left: 5px solid var(--main-blue);
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statValueGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.statNumber {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.statSubText {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.chartsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--large-gap);
+}
+
+.chartCard {
+  background-color: white;
+  padding: var(--large-gap);
+  border-radius: var(--main-border-radius);
+  border: 1px solid rgba(173, 173, 173, 0.452);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.chartTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: var(--medium-gap);
+}
+
+.chartWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navigationButtonContainer {
+  display: flex;
+  gap: var(--large-gap);
+  justify-content: flex-end;
+  margin-top: var(--small-gap);
+}
+
+.reviewButton {
+  display: flex;
+  align-items: center;
+  gap: var(--small-gap);
+  padding: var(--medium-gap) var(--large-gap);
+  background-color: white;
+  border: 2px solid rgba(192, 192, 192, 0.6);
+  border-radius: 20px;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.reviewButton:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+  color: #111827;
+}
+
+.reviewButton:active {
+  transform: scale(0.97);
+}
+
+.restartButton {
+  display: flex;
+  align-items: center;
+  gap: var(--small-gap);
+  padding: var(--medium-gap) var(--large-gap);
+  background: linear-gradient(135deg, #7b8ff9, #4b63e8);
+  border: none;
+  border-radius: 20px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(75, 99, 232, 0.35);
+  transition: all 0.2s;
+}
+
+.restartButton:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 14px rgba(75, 99, 232, 0.45);
+}
+
+.restartButton:active {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+  box-shadow: 0 2px 6px rgba(75, 99, 232, 0.3);
+}

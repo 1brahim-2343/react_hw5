@@ -1,12 +1,26 @@
 import React, { useRef } from 'react'
 import styles from '../style.module.css'
 import AnswerList from './AnswerList';
+// import questions from '../shared/Questions.json'
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleBookmarked, nextQuestion, previousQuestion } from '../shared/features/quizSlice'
+import { getResult } from '../shared/features/quizSlice'
 
 
 
-export default function QuestionCard() {
+export default function QuestionCard({ setIsResultVisible }) {
+    const dispatch = useDispatch();
+
+    const currentQuestionIndex = useSelector((state) => state.quiz.currentQuestionIndex);
+    const questions = useSelector((state) => state.quiz.questions);
+    const isLastQuestion = useSelector((state) => state.quiz.isLastQuestion);
+    const isFirstQuestion = useSelector((state) => state.quiz.isFirstQuestion);
+    const answeredQuestions = useSelector((state) => state.quiz.answeredQuestions)
+    const currentQuizQuestion = questions[currentQuestionIndex];
     const bookmarkRef = useRef();
     const bookmarkClicked = useRef(false);
+
+
 
     const setFilledBookmark = () => {
         bookmarkRef.current.src = './IMGS/--filled-bookmark.svg';
@@ -21,12 +35,27 @@ export default function QuestionCard() {
         else
             setOutlineBookmark();
         bookmarkClicked.current = !bookmarkClicked.current;
-        {/*set question as bookmarked or vice versa*/ }
+        dispatch(toggleBookmarked(currentQuizQuestion.id))
     }
+
+
+    const handleNextClick = () => {
+        dispatch(nextQuestion());
+    }
+    const handlePrevClick = () => {
+        dispatch(previousQuestion());
+    }
+
+
+    const handleSubmit = () => {
+        setIsResultVisible(true);
+        dispatch(getResult());
+    }
+
     return (
         <section className={styles.questionCard}>
             <div className={styles.questionCardTop}>
-                <span>Question 1</span>
+                <span>Question {currentQuestionIndex + 1}</span>
                 <button className={styles.reviewMarkContainer}
                     onMouseEnter={setFilledBookmark}
                     onMouseLeave={setOutlineBookmark}
@@ -35,14 +64,24 @@ export default function QuestionCard() {
                     <span>Mark for Review</span>
                 </button>
             </div>
-            <h3 className={styles.questionTitle}>A train passes a station platform in 36 seconds and a man
-                standing on the platform in 20 seconds. If the speed of the
-                train is 54 km/hr, what is the length of the platform?</h3>
-            <AnswerList />
-            <button className={styles.nextButton}>
-                Next
-                <img src="./IMGS/--next.svg" alt="next Icon" />
-            </button>
+            <h3 className={styles.questionTitle}>{currentQuizQuestion.question}</h3>
+            <AnswerList options={currentQuizQuestion.options} />
+
+            <div className={styles.navigationButtonContainer}>
+
+                <button className={styles.nextButton} onClick={handlePrevClick} disabled={isFirstQuestion} >
+                    <img src="./IMGS/--previous.svg" alt="prev Icon" />
+                    Prev
+                </button>
+                <button className={styles.nextButton} onClick={handleNextClick} disabled={isLastQuestion} >
+                    Next
+                    <img src="./IMGS/--next.svg" alt="next Icon" />
+                </button>
+                {isLastQuestion &&
+                    <button className={styles.submitButton} onClick={handleSubmit}>
+                        Submit
+                    </button>}
+            </div>
         </section>
     )
 }

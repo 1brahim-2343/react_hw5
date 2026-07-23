@@ -1,147 +1,247 @@
 [
   {
     "id": 1,
-    "question": "Which keyword is used to inherit a class in Java?",
-    "options": ["this", "extends", "implements", "super"],
-    "correctAnswer": "extends"
+    "question": "What is JSX?",
+    "options": [
+      "A syntax extension that lets you write HTML-like code in JavaScript",
+      "A CSS preprocessor",
+      "A state management library",
+      "A build tool for bundling React apps"
+    ],
+    "correctAnswer": "A syntax extension that lets you write HTML-like code in JavaScript",
+    "explanation": "Think about what problem JSX was created to solve — writing UI markup directly alongside the logic that drives it, versus tools that handle styling, state, or bundling, which are separate concerns entirely.",
+    "bookmarked": false
   },
   {
     "id": 2,
-    "question": "What is the default value of a boolean variable in Java?",
-    "options": ["true", "false", "null", "0"],
-    "correctAnswer": "false"
+    "question": "Which hook is used to add state to a functional component?",
+    "options": ["useEffect", "useState", "useRef", "useContext"],
+    "correctAnswer": "useState",
+    "explanation": "Consider which of these hooks returns a value plus a setter function that triggers a re-render when called, versus hooks meant for side effects, persisting mutable values, or reading shared context.",
+    "bookmarked": false
   },
   {
     "id": 3,
-    "question": "Which of these is not a primitive data type in Java?",
-    "options": ["int", "float", "String", "char"],
-    "correctAnswer": "String"
+    "question": "What does the Virtual DOM help React do?",
+    "options": [
+      "Store data in the browser",
+      "Efficiently update the real DOM by diffing changes",
+      "Style components",
+      "Handle routing between pages"
+    ],
+    "correctAnswer": "Efficiently update the real DOM by diffing changes",
+    "explanation": "The Virtual DOM's whole purpose relates to performance and how updates get applied to the page — think about why comparing two lightweight in-memory trees before touching the real DOM would be useful.",
+    "bookmarked": false
   },
   {
     "id": 4,
-    "question": "What does JVM stand for?",
-    "options": [
-      "Java Virtual Machine",
-      "Java Verified Machine",
-      "Java Variable Method",
-      "Java Version Manager"
-    ],
-    "correctAnswer": "Java Virtual Machine"
+    "question": "Which hook runs side effects after render?",
+    "options": ["useMemo", "useCallback", "useEffect", "useReducer"],
+    "correctAnswer": "useEffect",
+    "explanation": "Distinguish between hooks meant for memoizing values/functions, managing complex state transitions, and the one specifically designed to run code after the DOM has been updated.",
+    "bookmarked": false
   },
   {
     "id": 5,
-    "question": "Which keyword prevents a class from being inherited?",
-    "options": ["static", "final", "private", "abstract"],
-    "correctAnswer": "final"
+    "question": "What is a prop in React?",
+    "options": [
+      "A way to style components",
+      "Data passed from a parent component to a child component",
+      "A built-in React hook",
+      "A method to update state"
+    ],
+    "correctAnswer": "Data passed from a parent component to a child component",
+    "explanation": "Think about the direction data flows in React's component tree, and how a parent gives information to a child versus how a child manages its own internal state.",
+    "bookmarked": false
   },
   {
     "id": 6,
-    "question": "Which method is the entry point of a Java program?",
-    "options": ["start()", "run()", "main()", "init()"],
-    "correctAnswer": "main()"
+    "question": "What is required when rendering a list of elements in React?",
+    "options": [
+      "A unique 'key' prop for each item",
+      "An index.js file",
+      "A CSS class",
+      "A default export"
+    ],
+    "correctAnswer": "A unique 'key' prop for each item",
+    "explanation": "Consider how React identifies which items in a list changed, were added, or were removed between renders — what piece of information would it need on each item to do that reliably?",
+    "bookmarked": false
   },
   {
     "id": 7,
-    "question": "What is the size of an int in Java?",
-    "options": ["16 bits", "32 bits", "64 bits", "8 bits"],
-    "correctAnswer": "32 bits"
+    "question": "Which of these correctly updates state based on the previous state?",
+    "options": [
+      "setCount(count + 1)",
+      "setCount(prev => prev + 1)",
+      "count = count + 1",
+      "this.state.count++"
+    ],
+    "correctAnswer": "setCount(prev => prev + 1)",
+    "explanation": "Think about what happens when state updates are batched or fired in quick succession — does the option you pick always read the freshest value, or could it read a stale one captured from an earlier render?",
+    "bookmarked": false
   },
   {
     "id": 8,
-    "question": "Which collection class allows duplicate elements and maintains insertion order?",
-    "options": ["HashSet", "TreeSet", "ArrayList", "HashMap"],
-    "correctAnswer": "ArrayList"
+    "question": "What is the purpose of useReducer over useState?",
+    "options": [
+      "It's faster in every case",
+      "It centralizes complex state transitions involving multiple related values",
+      "It replaces the need for props",
+      "It automatically persists state to local storage"
+    ],
+    "correctAnswer": "It centralizes complex state transitions involving multiple related values",
+    "explanation": "This is about organization and maintainability rather than raw speed — think about what happens once several related pieces of state need to update together in response to one action.",
+    "bookmarked": false
   },
   {
     "id": 9,
-    "question": "Which operator is used to compare two values for equality in Java?",
-    "options": ["=", "==", "===", "eq"],
-    "correctAnswer": "=="
+    "question": "Which hook is used to access context values in a functional component?",
+    "options": ["useState", "useContext", "useRef", "useMemo"],
+    "correctAnswer": "useContext",
+    "explanation": "Think about which hook exists specifically to read a value from a Context Provider higher up the tree, without needing that value passed down manually through every layer of props.",
+    "bookmarked": false
   },
   {
     "id": 10,
-    "question": "Which of these is used to handle exceptions in Java?",
-    "options": ["try-catch", "if-else", "switch-case", "for-loop"],
-    "correctAnswer": "try-catch"
+    "question": "What triggers a component to re-render?",
+    "options": [
+      "Changing a variable declared with let inside the component",
+      "A state or props change",
+      "Refreshing the CSS file",
+      "Calling console.log"
+    ],
+    "correctAnswer": "A state or props change",
+    "explanation": "Consider whether React is actually 'watching' every variable in your component, or whether it only reacts to specific, deliberate signals that something meaningful changed.",
+    "bookmarked": false
   },
   {
     "id": 11,
-    "question": "What is the parent class of all classes in Java?",
-    "options": ["Class", "Object", "Main", "System"],
-    "correctAnswer": "Object"
+    "question": "What does useRef primarily allow you to do?",
+    "options": [
+      "Trigger a re-render on every change",
+      "Persist a mutable value across renders without causing a re-render",
+      "Fetch data from an API",
+      "Style a component conditionally"
+    ],
+    "correctAnswer": "Persist a mutable value across renders without causing a re-render",
+    "explanation": "Think about a value you want to keep around between renders but that shouldn't cause the UI to update whenever it changes — how does that differ from what state is meant for?",
+    "bookmarked": false
   },
   {
     "id": 12,
-    "question": "Which keyword is used to create an object in Java?",
-    "options": ["new", "create", "object", "make"],
-    "correctAnswer": "new"
+    "question": "What is a controlled component?",
+    "options": [
+      "A component wrapped in React.memo",
+      "A form element whose value is controlled by React state",
+      "A component that cannot re-render",
+      "A component that manages its own routing"
+    ],
+    "correctAnswer": "A form element whose value is controlled by React state",
+    "explanation": "Think about where the 'source of truth' for a form input's current value lives — inside the DOM element itself, or inside your component's state, updated via an onChange handler.",
+    "bookmarked": false
   },
   {
     "id": 13,
-    "question": "Which access modifier makes a member accessible only within its own class?",
-    "options": ["public", "protected", "private", "default"],
-    "correctAnswer": "private"
+    "question": "What does the dependency array in useEffect control?",
+    "options": [
+      "Which components can access the effect",
+      "When the effect re-runs based on changed values",
+      "The order of hooks",
+      "Which props are passed to children"
+    ],
+    "correctAnswer": "When the effect re-runs based on changed values",
+    "explanation": "Recall what React compares between the current and previous render for each item in that array, and what happens after render if any of those values differ.",
+    "bookmarked": false
   },
   {
     "id": 14,
-    "question": "What does the 'static' keyword mean when applied to a method?",
+    "question": "What is 'lifting state up' in React?",
     "options": [
-      "It can only be called once",
-      "It belongs to the class rather than an instance",
-      "It cannot be overridden",
-      "It runs on a separate thread"
+      "Moving state to a global Redux store",
+      "Moving shared state to the closest common parent component",
+      "Using useEffect to sync state",
+      "Converting state into props"
     ],
-    "correctAnswer": "It belongs to the class rather than an instance"
+    "correctAnswer": "Moving shared state to the closest common parent component",
+    "explanation": "Think about the smallest structural change you could make so that two sibling components can both read and stay in sync with the same piece of data, without introducing an external library.",
+    "bookmarked": false
   },
   {
     "id": 15,
-    "question": "Which interface must a class implement to be used with a for-each loop?",
-    "options": ["Comparable", "Iterable", "Serializable", "Runnable"],
-    "correctAnswer": "Iterable"
+    "question": "Which of these is true about React state updates?",
+    "options": [
+      "They are always applied synchronously",
+      "They may be batched and applied asynchronously",
+      "They immediately update the DOM before the next line of code runs",
+      "They can only be triggered inside useEffect"
+    ],
+    "correctAnswer": "They may be batched and applied asynchronously",
+    "explanation": "Think about why logging a state variable on the line right after calling its setter often still shows the old value — what does that tell you about the timing of when updates actually apply?",
+    "bookmarked": false
   },
   {
     "id": 16,
-    "question": "Which of these correctly declares an array of integers in Java?",
-    "options": ["int arr[]", "array int[]", "int[] arr = new int()", "Array<int> arr"],
-    "correctAnswer": "int arr[]"
+    "question": "What does useMemo primarily help with?",
+    "options": [
+      "Managing side effects",
+      "Memoizing expensive computed values between renders",
+      "Handling routing",
+      "Fetching data from a server"
+    ],
+    "correctAnswer": "Memoizing expensive computed values between renders",
+    "explanation": "Think about a calculation that's expensive to run and doesn't need to be recomputed unless its inputs actually change — what's this hook's role in avoiding unnecessary work on every render?",
+    "bookmarked": false
   },
   {
     "id": 17,
-    "question": "What is method overloading?",
+    "question": "What is prop drilling?",
     "options": [
-      "Defining multiple methods with the same name but different parameters",
-      "Redefining a parent class method in a subclass",
-      "Calling a method recursively",
-      "Running multiple methods in parallel"
+      "Passing props through multiple nested components that don't need them, just to reach a deeply nested child",
+      "Validating prop types at build time",
+      "Automatically generating props from state",
+      "A React DevTools debugging feature"
     ],
-    "correctAnswer": "Defining multiple methods with the same name but different parameters"
+    "correctAnswer": "Passing props through multiple nested components that don't need them, just to reach a deeply nested child",
+    "explanation": "Picture a deeply nested component tree where only the bottom-most child actually needs a piece of data — think about what has to happen to every component in between for that data to arrive.",
+    "bookmarked": false
   },
   {
     "id": 18,
-    "question": "Which keyword is used to make a variable's value constant?",
-    "options": ["const", "final", "static", "readonly"],
-    "correctAnswer": "final"
+    "question": "What is the correct way to conditionally render JSX?",
+    "options": [
+      "Using a for loop inside JSX",
+      "Using a ternary operator or logical && inside JSX",
+      "Using CSS display: none only",
+      "JSX cannot be rendered conditionally"
+    ],
+    "correctAnswer": "Using a ternary operator or logical && inside JSX",
+    "explanation": "Remember that JSX only allows expressions, not statements — think about which of these options is a valid JavaScript expression versus a control-flow statement that wouldn't work directly inside curly braces.",
+    "bookmarked": false
   },
   {
     "id": 19,
-    "question": "Which of these is a checked exception in Java?",
+    "question": "What does React.memo do?",
     "options": [
-      "NullPointerException",
-      "ArrayIndexOutOfBoundsException",
-      "IOException",
-      "ArithmeticException"
+      "Prevents a component from re-rendering if its props haven't changed",
+      "Stores global application state",
+      "Wraps a component in a context provider",
+      "Converts a class component into a functional component"
     ],
-    "correctAnswer": "IOException"
+    "correctAnswer": "Prevents a component from re-rendering if its props haven't changed",
+    "explanation": "This is a performance-related wrapper applied to a component itself — think about what comparison it performs between renders and what it skips doing if that comparison passes.",
+    "bookmarked": false
   },
   {
     "id": 20,
-    "question": "What is the purpose of the 'this' keyword in Java?",
+    "question": "Which statement about custom hooks is correct?",
     "options": [
-      "Refers to the current instance of a class",
-      "Refers to the parent class",
-      "Declares a static variable",
-      "Imports a package"
+      "They must start with the word 'use'",
+      "They can only be used inside class components",
+      "They cannot call other hooks internally",
+      "They automatically create global state"
     ],
-    "correctAnswer": "Refers to the current instance of a class"
+    "correctAnswer": "They must start with the word 'use'",
+    "explanation": "Think about the naming convention React's linter relies on to enforce the Rules of Hooks, and whether custom hooks are fundamentally different from regular functions in terms of what they're allowed to call internally.",
+    "bookmarked": false
   }
 ]
